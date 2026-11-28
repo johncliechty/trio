@@ -210,9 +210,14 @@ Run a best-effort sequential audit: a reviewer pass, an independent second revie
 
 ---
 
-## Deliverables — three summary levels (one ledger)
+## Deliverables — Human-First Executive Report & Default Knowledge Map (one ledger)
 
-Build the findings + sources ledger first; render full report / executive / agent-implementation as parallel projections. In ENGINE mode each carries the round history, Judge verdict, convergence proof, calibration state, and the separate Synthesizer Brief. In DEGRADED mode those are null and the honesty stamp leads every surface. Every deliverable carries the ISOLATION and mode (engine|degraded) stamps.
+Build the findings + sources ledger first; render full report / executive / agent-implementation as parallel projections, and emit the human-facing deliverable bundle **by default** via `bin/render-report.mjs` (automatically invoked by `bin/run-rounds.mjs` to produce `REPORT.html`, `REPORT.md`, and `REPORT-knowledge-map.html`, or standalone via `node bin/render-report.mjs --input findings.json --html REPORT.html --md REPORT.md`):
+
+1. **Short Executive Summary FIRST (1-screen human brief):** Lead with the plain-English **Bottom-Line Answer**, **3–5 Key Findings Ranked by Consequence** (carrying human-readable evidence badges: *Observed*, *Corroborated*, *Claimed*, *Unverified*, *Refuted*), **Established Baseline vs. Novel/Open Contribution**, and the **Recommended Next Step** — before any methodology or round machinery.
+2. **Interactive Knowledge & Evidence Map SECOND (default on every run):** Embed the Poincaré Knowledge & Evidence Disk in `REPORT.html` (with focus-lens tabs) AND emit the full-screen click-to-zoom `<stem>-knowledge-map.html` alongside `REPORT.md`, placing empirically verified and corroborated claims near the center, working/open claims in the middle ring, and falsified/bandwagon claims on the outer rim.
+3. **Detailed Findings & Comparison Matrices THIRD:** Group detailed evidence by subject area with nearby primary citations, independent-origin counts, and concrete falsifiers/decisive checks, followed by **Contested Claims & Falsified Hypotheses**.
+4. **Methodology & Adversarial Process Appendix LAST:** Tuck search/snowballing methods, G3 Reviewer Panel tallies, the Judge Verdict (G4 — decides), the strictly separate Synthesizer Steering Brief (`decides:false`), Convergence Proof, and `ρ̂` calibration into the collapsed `<details>` appendix at the bottom. In DEGRADED or REPLAY mode, surface a prominent **Scope & Verification Qualification** callout at the top with the exact honesty stamp (never using the forbidden word `"parity"`).
 
 Never flatter, never hallucinate a source, never count popularity as truth, never claim a mitigation the run did not perform.
 

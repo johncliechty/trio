@@ -51,6 +51,7 @@ import {
 import { runGovernedRound } from './governor.mjs';
 import { deriveGovernorContract, reconcileLockedGovernorContract } from './formal-governor.mjs';
 import { assembleDeliverable, checkOutputConformance } from './deliverable.mjs';
+import { writeResearchReportBundle } from './render-report.mjs';
 import { calibrationVerdict } from './rho-ledger.mjs';
 import { loadGate } from './gate-loader.mjs';
 import { HaltError } from './trio-core/contract-core.mjs';
@@ -91,6 +92,7 @@ export async function runRounds(runDir, {
   agent: injectedAgent = null,
   spawnPanel = false,
   live = false,
+  noReport = false,
   probeAvailableFamilies = null,
 } = {}) {
   const started = new Date().toISOString();
@@ -557,6 +559,18 @@ export async function runRounds(runDir, {
   };
   fs.writeFileSync(path.join(runDir, 'RUN-STATE.json'), JSON.stringify(runState, null, 2));
 
+  // Default human-facing executive report + interactive Poincaré Knowledge Map (`REPORT.html`, `REPORT.md`, `REPORT-knowledge-map.html`).
+  if (!noReport) {
+    try {
+      writeResearchReportBundle(
+        deliverable ? { deliverable, mode: deliverableMode, verified, degraded_quorum: degradedQuorum } : runState,
+        { runDir, question: inputs[0]?.northStar || null }
+      );
+    } catch {
+      /* best-effort report bundle; never fail a valid round run */
+    }
+  }
+
   const returnPayload = {
     mode: deliverableMode,
     verified,
@@ -610,8 +624,9 @@ if (invokedDirectly()) {
   const mrIdx = argv.indexOf('--max-rounds');
   const maxRounds = mrIdx >= 0 ? Number(argv[mrIdx + 1]) : null;
   const live = argv.includes('--live');
-  if (!runDir) { console.error('usage: node bin/run-rounds.mjs <runDir> [--live] [--max-rounds N]'); process.exit(2); }
-  runRounds(runDir, { maxRounds, live }).catch((err) => {
+  const noReport = argv.includes('--no-report');
+  if (!runDir) { console.error('usage: node bin/run-rounds.mjs <runDir> [--live] [--max-rounds N] [--no-report]'); process.exit(2); }
+  runRounds(runDir, { maxRounds, live, noReport }).catch((err) => {
     console.error(`run-rounds: ${err?.message ?? err}`);
     process.exit(1);
   });

@@ -12,10 +12,11 @@
 - You’re looking for brainstorming or creative pivots (use Jumper)
 - You need a build plan or code written (use Crucible → Foreman)
 
-## What you get
-- A structured research report at three levels (full, executive, agent-ready)
-- Evidence weighted by how it was checked (`OBSERVED` > `CORROBORATED` > `CLAIMED` > `UNVERIFIED` > `REFUTED`), with question-decomposed sub-claims, falsifiers, and automatic domain certifier routing (`Ramanujan`, `Literature-Review`, `Financial-Analyst`, `Legal-Beagle`)
-- Multi-family adversarial review via the canonical `node bin/run-rounds.mjs <runDir> --live` runner (one clean quorum-verified round converges; unexecuted offline replays and single-family hosts are stamped `verified: false` honestly, and clinical/legal/financial queries automatically escalate to high-stakes verification)
+## What you get (by default on every run)
+- A publication-grade **Executive Research Report** (`REPORT.html` & `REPORT.md`, emitted automatically by `bin/run-rounds.mjs` or `bin/render-report.mjs`) opening with a **short 1-screen Executive Summary** (plain-English Bottom-Line Answer, Top Findings at a Glance, Established vs. Open Questions, and Next Decision)
+- An **Interactive Knowledge & Evidence Map** embedded right after the Executive Summary AND emitted as a full-screen click-to-zoom companion (`REPORT-knowledge-map.html`), placing verified & corroborated findings near the center, working claims in the middle ring, and refuted/bandwagon claims on the outer rim
+- Structured **Detailed Findings & Comparison Matrices** weighted by how each claim was checked (`OBSERVED` > `CORROBORATED` > `CLAIMED` > `UNVERIFIED` > `REFUTED`), with nearby source citations, decisive falsifiers, and domain certifier routing (`Ramanujan`, `Literature-Review`, `Financial-Analyst`, `Legal-Beagle`)
+- Multi-family adversarial review via `node bin/run-rounds.mjs <runDir> --live` with search methodology, round history, Judge verdict, and Synthesizer brief tucked cleanly into a collapsed Provenance Appendix at the bottom (and prominent top honesty callouts whenever live multi-family verification did not run)
 
 ## What it is not
 - Not a flattering “agree with the user” brief

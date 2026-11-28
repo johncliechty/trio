@@ -1,0 +1,63 @@
+{
+  "schema": "foreman-run-record/v1",
+  "skill": "foreman",
+  "tier": "standard",
+  "started": "2026-11-24T02:26:52.611Z",
+  "ended": "2026-11-24T02:26:52.634Z",
+  "duration_s": 0,
+  "input": "C:\\dev\\Anchor",
+  "stage": "lock",
+  "status": "REFUSED",
+  "exit_code": 3,
+  "halt_reason": "[taxonomy:run-locked] another run holds C:\\dev\\Anchor\\.foreman\\run.lock: C:\\dev\\Anchor\\.foreman\\run.lock is held by live pid 40256 (started 1795464631399) — only one Foreman run may drive a project at a time; stop the other run or remove a stale lock",
+  "taxonomy": "run-locked",
+  "recommend": null,
+  "params": {
+    "reviewers": 2,
+    "fixIterCap": 3,
+    "maxWaves": null,
+    "git": false,
+    "gitDiff": true,
+    "resume": false,
+    "clearHalt": false
+  },
+  "stoppedAt": null,
+  "totalWaves": null,
+  "waves": [],
+  "agent_calls": 0,
+  "calls": [],
+  "totals": {
+    "in": 0,
+    "out": 0,
+    "cost": 0,
+    "ms": 0,
+    "denials": 0
+  },
+  "phases": {
+    "ms": {
+      "execute": 0,
+      "gate": 0,
+      "review": 0,
+      "fix": 0,
+      "elegance": 0,
+      "land": 0
+    },
+    "total_ms": 0,
+    "share": {
+      "execute": 0,
+      "gate": 0,
+      "review": 0,
+      "fix": 0,
+      "elegance": 0,
+      "land": 0
+    }
+  },
+  "changed_files": null,
+  "attested_review": null,
+  "threw": null,
+  "output": "C:\\dev\\Anchor\\_foreman-status.log",
+  "result": "REFUSED: none — [taxonomy:run-locked] another run holds C:\\dev\\Anchor\\.foreman\\run.lock: C:\\dev\\Anchor\\.foreman\\run.lock is held by live pid 40256 (started 1795464631399) — only one Foreman run may drive a project at",
+  "cross_model": true,
+  "models": [],
+  "journal_ref": null
+}

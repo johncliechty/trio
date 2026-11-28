@@ -149,6 +149,24 @@ test('Claude transport preserves explicit native zero-turn rejection proof', asy
   assert.ok(String(invocation.input).includes(PROMPT));
 });
 
+test('Claude Fable tier cap ("You\'ve hit your Fable limit") classifies as usage_limit with replay proof', async () => {
+  const fableCapMsg = "You've hit your Fable limit · resets Nov 28, 3pm (America/Denver). Switch to another model, or manage usage credits at https://claude.ai/settings/usage?from=cc_cli_limit_message, to continue.";
+  const { calls, options } = harness(
+    'claude',
+    jsonl(claudeInit('claude-fable-5-2'), claudeFailure({ result: fableCapMsg, errors: [fableCapMsg] })),
+    {
+      code: 1,
+      role: 'review',
+      policyResolver: () => ({ family: 'claude', model: 'claude-fable-5-2', effort: 'max' }),
+    },
+  );
+  const { rec } = await defaultRunClaude(PROMPT, 'review:w3#0', options);
+  assertOneOwnedInvocation(calls);
+  assert.equal(rec.status, 'usage_limit');
+  assert.equal(rec.replay_safe, true);
+  assert.equal(rec.replay_evidence, 'claude_native_zero_turn_zero_output_rejection');
+});
+
 test('Claude transport denies replay after assistant/tool activity', async () => {
   const stdout = jsonl(
     claudeInit(),

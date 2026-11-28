@@ -877,6 +877,7 @@ try {
     git: USE_GIT ? (BRANCH ? { branch: BRANCH } : true) : false,
     gitDiff: GIT_DIFF,
     profile: PROFILE,
+    requireCompletedReview: process.env.FOREMAN_ALLOW_UNREVIEWED_GO !== '1',
     log: (s) => emit(s),
   });
 } catch (e) {

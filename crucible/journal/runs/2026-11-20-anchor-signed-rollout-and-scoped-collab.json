@@ -1,0 +1,25 @@
+{
+    "models":  {
+                   "review":  "gpt-6-luna @ max",
+                   "coding":  "gemini-4-neon @ xhigh"
+               },
+    "effort":  "signed-rollout-and-scoped-collab-2026-11-20",
+    "chekhov_pass":  true,
+    "journals_authored":  [
+                              "0120-claude-mid-turn-5h-quota-and-codex-strict-schema-failover-to-grok47.md",
+                              "0121-grok-build-quota-and-codex-output-schema-zero-escape-hatch.md",
+                              "0122-matrix-fast-track-unapproved-halt-claims-plan-on-disk-before-writing.md"
+                          ],
+    "hardening_gate_pass":  true,
+    "schema":  "crucible.run.v1",
+    "project":  "Anchor",
+    "calls":  8,
+    "locate_plan_dry_pass":  true,
+    "delta_verified":  true,
+    "ts":  "2026-11-20T21:31:43Z",
+    "families":  [
+                     "gemini",
+                     "chatgpt"
+                 ],
+    "band":  "MATRIX-FAST-TRACK"
+}

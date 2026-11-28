@@ -1,0 +1,8 @@
+# 0156 - Codex `gpt-6-luna` at `effort: max` Hits 45m Per-Call Timeout After Landing Wave 1 Source -> Resume via Gate/Fix at `high` Effort
+id: 0156-codex-max-effort-45m-timeout-resume-at-high-effort
+skill: foreman
+situation: Running Wave 1 (`Tailscale-Free Ed25519 Signed HTTPS Rollout Pilot & Reload Banner`) in isolated worktree `C:\dev\_worktrees\anchor-signed-rollout-20261120` with `execute=chatgpt-cli:gpt-6-luna` (`effort: highest_supported` -> `max`) and `review=claude:best` (`task-852`).
+context: `C:\dev\trio\foreman\bin\run-live.mjs` (`CALL_TIMEOUT_MIN=45`), `C:\dev\trio\drivers\chatgpt-cli.mjs`, and `C:\dev\trio\drivers\model-policy.mjs`.
+observation: `gpt-6-luna` at `effort: max` authored all 9 Wave 1 deliverables (`signed_rollout.py` 58 KB, `static/signed-rollout-banner.js`, `tests/test_signed_rollout.py` 33 KB, and route/updater/masthead wiring; 5/8 new tests already green on disk), then spent the remaining 10+ minutes in `max`-effort reasoning doing manual line-by-line review without running `pytest` (per `authoringToolRule`) until the 45-minute per-call timeout killed the child (`[taxonomy:agent-died]`).
+outcome: friction - preserved all Wave 1 work on disk (`Delegation evidence and original-job recovery`), recorded `.foreman/wave-1-proven.json` for the Wave 1 dirty files, switched `chatgpt` quality effort to `high` (`gpt-6-luna @ high`) with `--call-timeout-min 75`, and resumed at Wave 1 `gate` (`--resume --clear-halt`) so Foreman's orchestrator gate + `fix` + `claude` cross-family review complete Wave 1 without discarding work.
+provenance: genuine-execution - `task-852` (`2026-11-20T23:04:21Z`).

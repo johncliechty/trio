@@ -1,0 +1,8 @@
+# 0130 - `heavy_review_fable_pin` Overrode Explicit `claude-opus-5-5` Route During Weekly Fable Cap -> Added `TRIO_CLAUDE_REVIEW_MODEL` Override
+id: 0130-fable-weekly-cap-and-trio-claude-review-model-override
+skill: crucible
+situation: Running `runMatrixFastTrack` on `planning/2026-11-23-cave-providers-cockpit-streamline` (`task-2130`) while `claude-fable-5-2` is under its weekly subscription cap (`resets Nov 28, 3pm`) and `claude-opus-5-5` has active subscription quota.
+context: `C:\dev\trio\drivers\model-policy.mjs` (`resolveModelPolicy` L661–685) and `C:\dev\trio\drivers\chatgpt-cli.mjs` (`codex_output_schema` strict `additionalProperties: false`).
+observation: Even when `launch-crucible.mjs` and `~/.anchor/model_prefs.json` both specified `claude-opus-5-5`, `resolveModelPolicy` forced `claude-fable-5-2` (`heavy_review_fable_pin`) on all `verificationSeat || heavyTier` calls, hit `"You've hit your Fable limit"`, failed over across families to `chatgpt-cli`, and failed closed (`verification_fail_closed`) on Codex's `additionalProperties: false` schema gate. Added an opt-in `TRIO_CLAUDE_REVIEW_MODEL` override in `model-policy.mjs` (`selection_evidence: 'explicit_review_env_override'`) so default Fable pinning stays 100% intact (`fable-5-2-policy.test.mjs` green) while allowing explicit `claude-opus-5-5` verification routing during a Fable weekly cap; checkpointed `#1 stage0-frame` and `#2 matrix:draft` replayed in 0ms.
+outcome: fixed - `fable-5-2-policy.test.mjs` passes 100% and `TRIO_CLAUDE_REVIEW_MODEL=claude-opus-5-5` routes Shark/Judge/Review directly to attested `claude-opus-5-5`.
+provenance: genuine-execution - `task-2130` (`2026-11-24T02:48:00Z`).

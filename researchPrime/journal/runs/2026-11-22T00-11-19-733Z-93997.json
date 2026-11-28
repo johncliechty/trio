@@ -1,0 +1,24 @@
+{
+  "skill": "researchPrime",
+  "tier": "live-cross-family",
+  "mode": "engine",
+  "verified": true,
+  "degraded_quorum": false,
+  "started": "2026-11-22T00:11:19.733Z",
+  "ended": "2026-11-22T00:14:53.997Z",
+  "input": "C:\\dev\\Campaign\\Cave of Wonders\\help-ben-buyout-2026-11-21\\rp-run",
+  "params": {
+    "maxRounds": 1,
+    "live": true,
+    "spawnPanel": true,
+    "stakesTier": "high"
+  },
+  "output": "C:\\dev\\Campaign\\Cave of Wonders\\help-ben-buyout-2026-11-21\\rp-run\\DELIVERABLE-ENGINE.json",
+  "result": "converged (dry)",
+  "cross_model": false,
+  "models": [
+    "chatgpt"
+  ],
+  "duration_s": 214,
+  "journal_ref": null
+}

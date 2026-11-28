@@ -1,0 +1,26 @@
+{
+  "skill": "researchPrime",
+  "tier": "live-cross-family",
+  "mode": "engine",
+  "verified": false,
+  "degraded_quorum": false,
+  "started": "2026-11-22T23:04:40.637Z",
+  "ended": "2026-11-22T23:12:01.961Z",
+  "input": "C:\\dev\\Campaign\\Cave of Wonders\\teaching-reminders\\agora-marketing-plan-2026-11-22\\rp-run",
+  "params": {
+    "maxRounds": 1,
+    "live": true,
+    "spawnPanel": true,
+    "stakesTier": "medium"
+  },
+  "output": "C:\\dev\\Campaign\\Cave of Wonders\\teaching-reminders\\agora-marketing-plan-2026-11-22\\rp-run\\RUN-STATE.json",
+  "result": "not converged — awaiting next round",
+  "cross_model": true,
+  "models": [
+    "chatgpt",
+    "claude",
+    "gemini"
+  ],
+  "duration_s": 441,
+  "journal_ref": null
+}

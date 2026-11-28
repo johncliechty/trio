@@ -1,0 +1,8 @@
+# 0164 - Anchor 4-Wave Signed HTTPS Rollout, Intake Relay & Region-ACL Collaboration Build Shipped (`256/256` Gate + Post-Wave Hardening)
+id: 0164-anchor-signed-rollout-4wave-build-shipped-with-post-wave-security-hardening
+skill: foreman
+situation: Completing the 4-wave `signed-rollout-and-scoped-collab-2026-11-20` build in isolated worktree `C:\dev\_worktrees\anchor-signed-rollout-20261120` (`chatgpt-cli:gpt-6-luna @ high` execute/fix + `gemini-cli:gemini-4-neon-high` cross-family 2-seat review).
+context: Commits `dc4feda` (Wave 1), `8d68432` (Wave 2), `b496f8f` (Wave 3), `ffc248e` (Wave 4 `DONE`, `256/256` pass, `2/2` `gemini-4-neon-high` reviewers `0` agreed BLOCKER/MAJOR), plus final post-Wave-4 security polish commit closing single-seat review observations.
+observation: Cross-family seating (`gpt-6-luna @ high` + `gemini-4-neon-high`) delivered deep adversarial findings that purely mechanical gates cannot see—including `</script>` breakout in inline admin boot JSON, `Sec-Fetch-Site` loopback browser CSRF on `/api/gwl-admin/action`, `steward_routes.py:445` cockpit `fetch` rewriting `/api/system/rollout_status`, HTTP/1.1 keep-alive `parse_request` flag reset, and `X-Forwarded-*` Tailscale Serve proxy discrimination. Auditing single-seat `open_findings` from `wave-*-review-*.json` after `DONE` caught and closed every one of those findings with regression tests.
+outcome: win - all 4 waves + post-wave security polish GREEN (`74/74` new pillar/distro tests + `183` baseline route/auth/cookie tests = `257/257` passing, `0` skips in new tests, `distro.py` stdlib/import-closure/path/secret scans clean).
+provenance: genuine-execution - `task-1366` (`2026-11-21T04:38:03Z`).

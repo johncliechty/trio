@@ -161,7 +161,7 @@ test('foreman seam: makeForemanDriver routes an INJECTED agent through unchanged
 
 test('belowFrontierClaudeModel is the standard (one-below-frontier) tier, not hard-coded frontier (2026-07-17)', async () => {
   const { belowFrontierClaudeModel } = await import('../claude.mjs');
-  assert.equal(belowFrontierClaudeModel(), 'claude-opus-5');
+  assert.equal(belowFrontierClaudeModel(), 'claude-opus-5-5');
 });
 
 test('runAgent: a coding seat_unavailable failure fails OVER to Claude', async () => {

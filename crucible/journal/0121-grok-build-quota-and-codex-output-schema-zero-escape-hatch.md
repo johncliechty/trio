@@ -1,0 +1,8 @@
+# 0121 - Grok Build Quota + Shared-Repo Read-Only Snapshot Hazard -> `CODEX_OUTPUT_SCHEMA=0` & Isolated `target: outputDir` on `gpt-6-luna`
+id: 0121-grok-build-quota-and-codex-output-schema-zero-escape-hatch
+skill: crucible
+situation: Continuing `runMatrixFastTrack` (`Heavy` tier) on Anchor (`signed-rollout-and-scoped-collab-2026-11-20`) after `grok-4.7` hit its free Grok Build quota (`task-746`).
+context: `C:\dev\trio\drivers\chatgpt-cli.mjs` (line 441 `env.CODEX_OUTPUT_SCHEMA !== '0'`), `C:\dev\trio\drivers\cli-schema.mjs`, and `C:\dev\trio\drivers\grok-cli.mjs` read-only dirty-tree guard.
+observation: Two critical operational lessons surfaced: (1) Passing `target: 'C:\\dev\\Anchor'` to `buildLiveCrucibleAgent` while a sibling session actively edited `C:\dev\Anchor` caused `grok-cli`'s read-only tree snapshot/restore guard to mistake the sibling session's file edits (`tests/test_wave1_fable_routing_2026_11_20.py`) for rogue reviewer writes; scoping `target: outputDir` isolates read-only planning seats cleanly. (2) Setting `CODEX_OUTPUT_SCHEMA=0` disables `codex exec --output-schema` (which rejects schemas lacking `additionalProperties: false` on every object) while retaining `runCliSchemaAttempts` prompt-suffix + `conformsJsonSchema` validation, allowing `chatgpt-cli` (`gpt-6-luna @ ultra`) to pass `MATRIX_CELL_REVIEW_SCHEMA` in 4.6s.
+outcome: worked - set `review_family: "chatgpt"`, `CODEX_OUTPUT_SCHEMA=0`, and `target: outputDir` to run `gemini-4-neon @ xhigh` + `gpt-6-luna @ ultra` cross-family Matrix cleanly.
+provenance: genuine-execution - `task-746` / `task-761` (`2026-11-20T21:04:30Z`).

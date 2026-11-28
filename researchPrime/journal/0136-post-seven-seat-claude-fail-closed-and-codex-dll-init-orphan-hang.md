@@ -1,0 +1,7 @@
+id: 0136-post-seven-seat-claude-fail-closed-and-codex-dll-init-orphan-hang
+skill: researchPrime@2026-11-21
+situation: phase-3-live-panel-after-seven-heavy-claude-seats-and-windows-codex-sandbox-init-error
+context: C:/dev/Campaign/Cave of Wonders/help-ben-buyout-2026-11-21 (Ben Midway House Buyout, Mortgage Qualification & Shared-Equity Review)
+observation: Running `bin/run-rounds.mjs --live --max-rounds 1` solo avoided the `0135` 180s silence timeout and wrote `DELIVERABLE-ENGINE.json` in 3m34s, but `round-1-spawned-reviews.json` showed both `claude` seats abstained with `trio seat verification_fail_closed` (subscription window reached immediately after 7 consecutive `claude-fable-5-2` seats across Gandalf + Financial-Analyst) while `chatgpt` (`codex.exe`) failed shell init (`exit code -1073741502`, `traces_to_north_star: "no"` — causing `crit-4` zero-AXIS skip to mark `converged: true (dry)` without claim review!) and left an orphaned `codex-code-mode-host.exe` child holding ConPTY stdio open. Two engine lessons: (1) an infrastructure-only reviewer reply (`traces_to_north_star: "no"` saying no claims were reviewed) alongside 2 abstained seats should count as zero surviving substantive reviewers rather than a dry convergence; and (2) `bin/run-rounds.mjs` CLI entry needs explicit exit/child cleanup so `codex-code-mode-host.exe` cannot hang ConPTY.Stamped dossier honestly.
+outcome: friction
+provenance: genuine-execution

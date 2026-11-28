@@ -1,0 +1,8 @@
+# 0124 - `claude-fable-5-2 --effort max` Exceeds Hardcoded `120s` `DELTA_VERIFY_TIMEOUT_MS` on Multi-File Codebase Verification
+id: 0124-fable52-max-effort-exceeds-hardcoded-120s-delta-verify-timeout
+skill: crucible
+situation: Running `matrix:delta-verify` (`claude-fable-5-2 --effort max` with `Read,Glob,Grep` tools) on the 7-blocker patched Anchor + Skill Foundry Anvil v5 Multi-Analysis plan (`task-2032`).
+context: `C:\dev\trio\crucible\bin\matrix-fast-track.mjs` lines 49 (`DELTA_VERIFY_TIMEOUT_MS = 120_000`) and 757–770, plus `C:\dev\trio\crucible\bin\band-profile.mjs`.
+observation: `claude-fable-5-2` at `--effort max` with `Read,Glob,Grep` enabled inspects real repository files to verify patched architectural blockers (`anvil_session.py`, `steward_routes.py`, `anchor_gui.py`), routinely taking 3–5 minutes; the hardcoded `120_000 ms` ceiling (`20:56:31 -> 20:58:31`) SIGKILLed the healthy verifier (`provider_status: 'timeout'`, `HaltError: trio seat verification_fail_closed: matrix:delta-verify`) and lost the uncheckpointed 3-Shark tally in memory.
+outcome: fixed-in-runner - preserved the exact `req-a63c9170-f42e-4357-a1bc-12537f9fc04b.json` 3-Shark blocker payload and patched waves on disk and re-dispatched `matrix:delta-verify` on live `claude:claude-fable-5-2` with `timeoutMs: 600_000` (`10m`) followed by deterministic Chekhov lint + `writeDocTrio` + `locate-plan.mjs` handoff gate (`0` wasted Shark calls). Future Crucible engine update should raise `DELTA_VERIFY_TIMEOUT_MS` to `>= 420_000 ms` when `effort === 'max'` or `tier === 'Heavy'`.
+provenance: genuine-execution - `task-2032` (`2026-11-23T03:58:31Z`).

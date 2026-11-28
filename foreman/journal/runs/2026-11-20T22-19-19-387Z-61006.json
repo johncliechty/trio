@@ -1,0 +1,98 @@
+{
+  "schema": "foreman-run-record/v1",
+  "skill": "foreman",
+  "tier": "heavy",
+  "started": "2026-11-20T22:19:19.387Z",
+  "ended": "2026-11-20T23:04:21.005Z",
+  "duration_s": 2702,
+  "input": "C:\\dev\\_worktrees\\anchor-signed-rollout-20261120",
+  "stage": "run",
+  "status": "HALT",
+  "exit_code": 0,
+  "halt_reason": "[taxonomy:agent-died] HALT: the execute agent died (agent execute:w1 died: class TIMEOUT, 0 tool calls, 2700315ms; it said: trio seat seat_unavailable: execute:w1) — nothing was executed; the wave must not advance to the gate",
+  "taxonomy": "agent-died",
+  "recommend": "[taxonomy:agent-died] execute for wave 1 died with class TIMEOUT after 0 tool call(s) — it said: trio seat seat_unavailable: execute:w1. This is the per-call cap killing a still-working agent: raise --call-timeout-min (default 20; the 0102 wave needed 43) and re-invoke wave 1.",
+  "params": {
+    "reviewers": 2,
+    "fixIterCap": 3,
+    "maxWaves": null,
+    "git": true,
+    "gitDiff": true,
+    "resume": false,
+    "clearHalt": false
+  },
+  "stoppedAt": 1,
+  "totalWaves": 4,
+  "waves": [
+    {
+      "wave": 1,
+      "title": "Wave 1: Tailscale-Free Ed25519 Signed HTTPS Rollout Pilot & Reload Banner",
+      "status": "HALT",
+      "green": null,
+      "tap": null,
+      "iterations": 0,
+      "halt": "[taxonomy:agent-died] HALT: the execute agent died (agent execute:w1 died: class TIMEOUT, 0 tool calls, 2700315ms; it said: trio seat seat_unavailable: execute:w1) — nothing was executed; the wave must not advance to the gate"
+    }
+  ],
+  "agent_calls": 1,
+  "calls": [
+    {
+      "schema": "foreman-call-telemetry/v1",
+      "label": "execute:w1",
+      "role": "execute",
+      "driver": "chatgpt-cli",
+      "family": "chatgpt",
+      "family_attested": false,
+      "served_model": null,
+      "model_attested": false,
+      "cross_model": false,
+      "failover_used": false,
+      "ok": false,
+      "exit_class": "TIMEOUT",
+      "cli_status": 1,
+      "signal": null,
+      "duration_ms": 2700315,
+      "tools": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": 0,
+      "cost_estimated": false,
+      "permission_denials": 0
+    }
+  ],
+  "totals": {
+    "in": 0,
+    "out": 0,
+    "cost": 0,
+    "ms": 2700315,
+    "denials": 0
+  },
+  "phases": {
+    "ms": {
+      "execute": 2700318,
+      "gate": 0,
+      "review": 0,
+      "fix": 0,
+      "elegance": 0,
+      "land": 0
+    },
+    "total_ms": 2700318,
+    "share": {
+      "execute": 1,
+      "gate": 0,
+      "review": 0,
+      "fix": 0,
+      "elegance": 0,
+      "land": 0
+    }
+  },
+  "changed_files": null,
+  "attested_review": null,
+  "threw": null,
+  "output": "C:\\dev\\_worktrees\\anchor-signed-rollout-20261120\\_foreman-status.log",
+  "result": "HALT: 1:HALT — [taxonomy:agent-died] HALT: the execute agent died (agent execute:w1 died: class TIMEOUT, 0 tool calls, 2700315ms; it said: trio seat seat_unavailable: execute:w1) — nothing was executed; the wave mus",
+  "cross_model": true,
+  "models": [],
+  "journal_ref": null
+}

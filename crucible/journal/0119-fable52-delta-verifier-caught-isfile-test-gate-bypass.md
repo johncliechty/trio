@@ -1,0 +1,8 @@
+# 0119 - `claude-fable-5-2` Delta Verifier Caught `os.path.isfile` Multi-Wave Test-Gate Bypass & Selector Drift
+id: 0119-fable52-delta-verifier-caught-isfile-test-gate-bypass
+skill: crucible
+situation: Running `runMatrixFastTrack` (Gemini 4 Carbon High planner/reviser + 3 parallel `claude-fable-5-2` L0–L5 Matrix Sharks + `claude-fable-5-2` 120s delta verifier) on `2026-11-20-anchor-refinements-and-anvil-v5`.
+context: `C:\dev\trio\crucible\bin\matrix-fast-track.mjs` + `C:\dev\trio\foreman\bin\wave-engine.mjs` (`requiredWaveTestPaths`).
+observation: `matrix:revise` resolved 3 of 4 Shark blockers (L1 entitlement fallback capture, L2 temp-worktree walkthrough isolation, L3 `ft.py look` visual checks) but wrapped Waves 2–5 test paths inside a Python `os.path.isfile(...)` filter in `test-command:` without `Create required test file <path>` or `(oracle: <path>)` clauses. `claude-fable-5-2` `matrix:delta-verify` rightly halted (`matrix-delta-unresolved-blockers`), proving Waves 2+ could go green with their own test files missing once Wave 1's test file existed, and also caught two non-blocking selector placeholders (`#mailReadingPane` instead of `#caveEmailDialoguePane` and `/<surface>` instead of `/steward/v1`).
+outcome: friction - resolved by specifying `python -m pytest -v -o "python_files=test_wave*_2026_11_20.py test_dictation_guard_2026_07_26.py" tests` paired with explicit `Create required test file tests/test_waveN_..._2026_11_20.py` deliverables and `(oracle: tests/test_waveN_..._2026_11_20.py)` GWT clauses (so Foreman's `guardRequiredTests` fails closed if any wave's test file is absent) plus exact `#caveEmailDialoguePane` and `/steward/v1` selectors.
+provenance: genuine-execution - `task-251` (`2026-11-20T12:47:17-07:00`).

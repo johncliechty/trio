@@ -1,0 +1,8 @@
+# 0159 - Cross-Family Reviewer Rule-Slug Divergence (`agreement=1` Split) & Wave 2 Stash Recovery Under `--cap 6`
+id: 0159-wave2-rule-slug-divergence-and-nonconvergence-stash-recovery-with-cap6
+skill: foreman
+situation: Wave 2 (`Decoupled Outbound HTTPS Registration & Sanitized Diagnostics Intake Relay`) hit `MAX_ITERS=3` at `215/216` green (`1` missing `parents=True` on `logs.mkdir()`) and stashed as `67433e8031556d965843c5f156fd2c49107ccb85` (`task-1045`).
+context: `C:\dev\trio\foreman\bin\wave-engine.mjs` (reviewer finding deduplication by `file:line+rule` and `MAX_ITERS` stash recovery) + `.foreman/wave-2-review-3.json`.
+observation: Both independent `gemini-4-neon-high` reviewers (`reviewer-0` and `reviewer-1`) caught the exact same 3 real blockers (`tests/test_intake_relay.py:79` `logs.mkdir()`, `onboard_wizard.py:801` `NameError: coord_hub`, and `tests/test_intake_relay.py:223` single-threaded `.anchor/homebase_registry/` test), yet Foreman tallied `0 agreed BLOCKER/MAJOR` because the two seats coined slightly different `rule` slugs (`unbound-name-silent-registration-failure` vs `undefined-name-runtime-crash`; `missing-homebase-registry-concurrency-test` vs `missing-concurrency-test`). Meanwhile `fixIterCap=3` exhausted on minor `distro.py` adjustments before reaching `logs.mkdir(parents=True)`.
+outcome: friction - popped Wave 2 stash `67433e8031556d965843c5f156fd2c49107ccb85`, raised `--cap 6` so Wave 2's fix pass receives the full `wave-2-review-3.json` `open_findings` list, and resumed (`--resume --clear-halt`).
+provenance: genuine-execution - `task-1045` (`2026-11-21T02:19:07Z`).

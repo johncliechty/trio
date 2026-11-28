@@ -26,6 +26,7 @@ import {
   FORBIDDEN_PROSE_WORD,
   containsForbiddenProse,
 } from './deliverable.mjs';
+import { normalizeTasteFraming } from './matrix-planner.mjs';
 
 const USAGE =
   'usage: node bin/render-report.mjs [--run-dir <dir>] [--input <report.json>] [--html <REPORT.html>] [--md <REPORT.md>] [--knowledge-map-html <REPORT-knowledge-map.html>] [--title "<title>"] [--question "<question>"] [--date "<date>"]';
@@ -313,6 +314,15 @@ export function buildResearchReportModel(rawInput = {}, meta = {}) {
   const nextDecision = isNonEmptyString(src.next_decision) ? sanitize(src.next_decision.trim()) : null;
   const methodology = isNonEmptyString(src.methodology) ? sanitize(src.methodology.trim()) : null;
 
+  const normTaste = normalizeTasteFraming(meta.taste ?? src.taste ?? src.sharpened_prompt ?? deliv?.taste);
+  const taste = normTaste
+    ? {
+        sharpQuestion: normTaste.sharp_question ? sanitize(normTaste.sharp_question) : null,
+        implicitConstraints: normTaste.implicit_constraints ? sanitize(normTaste.implicit_constraints) : null,
+        orangesScope: normTaste.oranges_scope ? sanitize(normTaste.oranges_scope) : null,
+      }
+    : null;
+
   const postureLabel = verified
     ? crossModel
       ? 'Adversarially Verified (Multi-Family Quorum Met)'
@@ -354,6 +364,7 @@ export function buildResearchReportModel(rawInput = {}, meta = {}) {
     title,
     question,
     date,
+    taste,
     mode: safeMode,
     verified,
     crossModel,
@@ -669,6 +680,20 @@ export function renderResearchMarkdown(rawInput, meta = {}) {
   // 1. Short Executive Summary
   lines.push('## Executive Summary');
   lines.push('');
+  if (m.taste) {
+    lines.push('### Sharpened Research Brief & Scope');
+    lines.push('');
+    if (m.taste.sharpQuestion) {
+      lines.push(`- **Sharpened Question:** ${escapeMdInline(m.taste.sharpQuestion)}`);
+    }
+    if (m.taste.implicitConstraints) {
+      lines.push(`- **Boundary Conditions & Evidence Constraints:** ${escapeMdInline(m.taste.implicitConstraints)}`);
+    }
+    if (m.taste.orangesScope) {
+      lines.push(`- **Downstream Scope (Oranges Lens):** ${escapeMdInline(m.taste.orangesScope)}`);
+    }
+    lines.push('');
+  }
   lines.push(`**Research Question:** ${escapeMdInline(m.question)}`);
   lines.push('');
   lines.push(`> **Bottom-Line Answer:** ${escapeMdInline(m.bottomLine)}`);
@@ -948,6 +973,20 @@ export function renderResearchHtml(rawInput, meta = {}) {
   out.push('  <section class="section-block" id="executive-summary">');
   out.push('    <h2 class="section-heading">Executive Summary</h2>');
   out.push('    <div class="verdict-card">');
+  if (m.taste) {
+    out.push('      <div class="sub-panel" style="margin-top:0;margin-bottom:16px;border-left:4px solid var(--accent-navy)">');
+    out.push('        <p class="verdict-label" style="margin-bottom:8px">Sharpened Research Brief &amp; Scope</p>');
+    if (m.taste.sharpQuestion) {
+      out.push(`        <div style="margin-bottom:6px"><strong>Sharpened Question:</strong> ${escapeHtml(m.taste.sharpQuestion)}</div>`);
+    }
+    if (m.taste.implicitConstraints) {
+      out.push(`        <div style="margin-bottom:6px"><strong>Boundary Conditions &amp; Evidence Constraints:</strong> ${escapeHtml(m.taste.implicitConstraints)}</div>`);
+    }
+    if (m.taste.orangesScope) {
+      out.push(`        <div><strong>Downstream Scope (Oranges Lens):</strong> ${escapeHtml(m.taste.orangesScope)}</div>`);
+    }
+    out.push('      </div>');
+  }
   out.push('      <p class="verdict-label">Bottom-Line Answer</p>');
   out.push(`      <p class="verdict-statement">${escapeHtml(m.bottomLine)}</p>`);
   if (m.takeaways.length > 0) {
@@ -1307,6 +1346,8 @@ export function loadRunDirReportInput(runDir) {
     readJsonSafe(path.join(dir, 'findings.json')) ||
     readJsonSafe(path.join(dir, 'ledger.json')) ||
     {};
+  const gate2Record = readJsonSafe(path.join(dir, 'gate2-record.json'));
+  const planInputs = readJsonSafe(path.join(dir, 'planInputs.json'));
 
   let roundResults = [];
   try {
@@ -1321,6 +1362,8 @@ export function loadRunDirReportInput(runDir) {
   }
 
   return {
+    ...(planInputs?.taste ? { taste: planInputs.taste } : {}),
+    ...(gate2Record?.taste ? { taste: gate2Record.taste } : {}),
     ...findingsFile,
     ...(runState || {}),
     ...(delivEngine || {}),

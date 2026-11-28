@@ -183,3 +183,31 @@ export function planMatrix({ objective, domain = '', stakes = null } = {}) {
     matrix,
   };
 }
+
+/**
+ * Normalize an explicit or derived Step-0 Taste / Prompt Sharpening block
+ * (`{ sharp_question, implicit_constraints, oranges_scope }`) without altering `planHash`.
+ */
+export function normalizeTasteFraming(rawTaste) {
+  if (!rawTaste || typeof rawTaste !== 'object' || Array.isArray(rawTaste)) return null;
+  const joinField = (v) => {
+    if (Array.isArray(v)) {
+      return v
+        .filter((s) => typeof s === 'string' && s.trim() !== '')
+        .map((s) => s.trim())
+        .join('; ');
+    }
+    return typeof v === 'string' && v.trim() !== '' ? v.trim() : '';
+  };
+  const sharpQuestion = joinField(rawTaste.sharp_question ?? rawTaste.sharpQuestion ?? rawTaste.question);
+  const implicitConstraints = joinField(
+    rawTaste.implicit_constraints ?? rawTaste.implicitConstraints ?? rawTaste.constraints
+  );
+  const orangesScope = joinField(rawTaste.oranges_scope ?? rawTaste.orangesScope ?? rawTaste.scope);
+  if (!sharpQuestion && !implicitConstraints && !orangesScope) return null;
+  const out = {};
+  if (sharpQuestion) out.sharp_question = sharpQuestion;
+  if (implicitConstraints) out.implicit_constraints = implicitConstraints;
+  if (orangesScope) out.oranges_scope = orangesScope;
+  return out;
+}

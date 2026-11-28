@@ -112,9 +112,13 @@ You cannot reliably enumerate your own host's tool list mid-turn. Bind by try-an
 
 ---
 
-## Phase 1 — PLAN (deliberate; gather nothing) + stakes vector + foresight
+## Phase 1 — PLAN (deliberate; gather nothing) + Taste Sharpening + stakes vector + foresight
 
-Produce only a written plan: the AXIS (the load-bearing win-condition and what would FALSIFY a candidate); a stakes VECTOR (impact / reversibility / blast-radius — irreversibility forces tier >= medium); the candidate branches; the best-in-class baselines to beat. Name no expected winner.
+1. **Step 1a — Taste / Prompt Sharpening (FIRST, 3–4 crisp lines, zero extra gate):** Before decomposing branches, sharpen a rough or dictated user prompt into `taste: { sharp_question, implicit_constraints, oranges_scope }` (never parroting raw phrasing per Elegance Rule 2, and never adding a separate confirmation round-trip before the single Plan Review Gate):
+   - `sharp_question` — one crisp sentence stating the real decision-driving research question;
+   - `implicit_constraints` — unstated domain boundaries, comparability requirements, time/version horizons, or falsification thresholds;
+   - `oranges_scope` — Parable-of-the-Oranges 2–3-step-ahead downstream scope (what decision or artifact will consume this research) plus explicit non-goals so execution avoids rabbit holes.
+2. **Step 1b — AXIS, Stakes & Branches:** Produce only a written plan: the AXIS (the load-bearing win-condition and what would FALSIFY a candidate); a stakes VECTOR (impact / reversibility / blast-radius — irreversibility forces tier >= medium); the candidate branches; the best-in-class baselines to beat. Name no expected winner.
 
 Oranges foresight receipt (required): name >=1 dropped or reordered branch AND its counterfactual cost. If you cannot, stamp "no foresight value added."
 
@@ -214,7 +218,7 @@ Run a best-effort sequential audit: a reviewer pass, an independent second revie
 
 Build the findings + sources ledger first; render full report / executive / agent-implementation as parallel projections, and emit the human-facing deliverable bundle **by default** via `bin/render-report.mjs` (automatically invoked by `bin/run-rounds.mjs` to produce `REPORT.html`, `REPORT.md`, and `REPORT-knowledge-map.html`, or standalone via `node bin/render-report.mjs --input findings.json --html REPORT.html --md REPORT.md`):
 
-1. **Short Executive Summary FIRST (1-screen human brief):** Lead with the plain-English **Bottom-Line Answer**, **3–5 Key Findings Ranked by Consequence** (carrying human-readable evidence badges: *Observed*, *Corroborated*, *Claimed*, *Unverified*, *Refuted*), **Established Baseline vs. Novel/Open Contribution**, and the **Recommended Next Step** — before any methodology or round machinery.
+1. **Short Executive Summary FIRST (1-screen human brief):** Lead with the **Sharpened Research Brief & Scope (Taste Framing)** when present, the plain-English **Bottom-Line Answer**, **3–5 Key Findings Ranked by Consequence** (carrying human-readable evidence badges: *Observed*, *Corroborated*, *Claimed*, *Unverified*, *Refuted*), **Established Baseline vs. Novel/Open Contribution**, and the **Recommended Next Step** — before any methodology or round machinery.
 2. **Interactive Knowledge & Evidence Map SECOND (default on every run):** Embed the Poincaré Knowledge & Evidence Disk in `REPORT.html` (with focus-lens tabs) AND emit the full-screen click-to-zoom `<stem>-knowledge-map.html` alongside `REPORT.md`, placing empirically verified and corroborated claims near the center, working/open claims in the middle ring, and falsified/bandwagon claims on the outer rim.
 3. **Detailed Findings & Comparison Matrices THIRD:** Group detailed evidence by subject area with nearby primary citations, independent-origin counts, and concrete falsifiers/decisive checks, followed by **Contested Claims & Falsified Hypotheses**.
 4. **Methodology & Adversarial Process Appendix LAST:** Tuck search/snowballing methods, G3 Reviewer Panel tallies, the Judge Verdict (G4 — decides), the strictly separate Synthesizer Steering Brief (`decides:false`), Convergence Proof, and `ρ̂` calibration into the collapsed `<details>` appendix at the bottom. In DEGRADED or REPLAY mode, surface a prominent **Scope & Verification Qualification** callout at the top with the exact honesty stamp (never using the forbidden word `"parity"`).

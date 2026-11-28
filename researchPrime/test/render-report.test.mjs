@@ -166,3 +166,27 @@ test('writeResearchReportBundle & CLI emit REPORT.html, REPORT.md, and REPORT-kn
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('Step-0 Taste / Prompt Sharpening renders in Executive Summary and obeys degraded forbidden-prose guard', () => {
+  const input = sampleResearchInput({
+    taste: {
+      sharp_question: 'Do 2D Lorentz-stored Poincare maps achieve retrieval parity with 200D Euclidean vectors?',
+      implicit_constraints: ['IEEE-754 float64 precision', 'Radial clamp < 0.96'],
+      oranges_scope: 'Select storage vs. display coordinates for Skill Foundry maps; GPU training kernels out of scope.',
+    },
+    deliverable: {
+      mode: 'degraded',
+      verified: false,
+      cross_model: false,
+      honesty_stamp: HONESTY_STAMP,
+      round_history: [],
+    },
+  });
+  const html = renderResearchHtml(input);
+  const md = renderResearchMarkdown(input);
+  assert.ok(html.includes('Sharpened Research Brief &amp; Scope'));
+  assert.ok(md.includes('### Sharpened Research Brief & Scope'));
+  assert.ok(html.includes('IEEE-754 float64 precision; Radial clamp &lt; 0.96'));
+  assert.equal(containsForbiddenProse(html), false, 'degraded taste text sanitized against forbidden parity claim');
+  assert.equal(containsForbiddenProse(md), false, 'degraded taste markdown sanitized against forbidden parity claim');
+});
